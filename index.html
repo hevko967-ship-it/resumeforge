@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f1a">
+  <title>ResumeForge - Resume analyzer, rewriter and mock interview</title>
+  <meta name="description" content="Free resume analyzer: ATS match score, keyword gaps, bullet rewrites, cover letter and mock interview. Runs 100% in your browser, no signup, no API key.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">ResumeForge</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn ghost sm" id="historyBtn" type="button">History</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Tailor your resume to any job in seconds</h1>
+      <p class="muted">Paste your resume and a job description. Get an ATS match score, missing keywords, stronger bullets, a cover letter draft and a mock interview. No signup, no API key, nothing leaves your device.</p>
+    </section>
+
+    <form class="card input-card" id="form" novalidate>
+      <div class="field">
+        <div class="field-head">
+          <label for="resume">Your resume</label>
+          <span class="counter" id="resumeCount">0 words</span>
+        </div>
+        <textarea id="resume" rows="9" placeholder="Paste your resume text here. Use one line per achievement, starting with a dash."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-head">
+          <label for="job">Target job description</label>
+          <span class="counter" id="jobCount">0 words</span>
+        </div>
+        <textarea id="job" rows="7" placeholder="Paste the job posting here. Put the job title on the first line."></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn primary" id="analyzeBtn" type="submit">Analyze</button>
+        <button class="btn ghost" id="exampleBtn" type="button">Load example</button>
+        <button class="btn ghost" id="clearBtn" type="button">Clear</button>
+      </div>
+      <p class="privacy muted">Everything runs locally in your browser. Your text is never uploaded. History is stored only on this device.</p>
+    </form>
+
+    <div id="error" class="alert" role="alert" hidden></div>
+
+    <section id="loading" class="loading card" hidden aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loadingText" class="loading-text">Analyzing your resume...</p>
+      <div class="skeleton"><span></span><span></span><span></span></div>
+    </section>
+
+    <section id="empty" class="empty card">
+      <div class="empty-art" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h2>No analysis yet</h2>
+      <p class="muted">Paste a resume and a job description, or tap Load example to try it.</p>
+    </section>
+
+    <section id="results" hidden>
+      <div class="result-bar">
+        <h2 id="resultsTitle">Analysis</h2>
+        <div class="result-actions">
+          <button class="btn ghost sm" id="copyMdBtn" type="button">Copy Markdown</button>
+          <button class="btn ghost sm" id="dlMdBtn" type="button">Download .md</button>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs" role="tablist"></nav>
+      <div id="panel" class="panel"></div>
+    </section>
+  </main>
+
+  <footer class="footer muted">ResumeForge uses rule-based text analysis, not a large language model. Review every suggestion and only claim experience you really have.</footer>
+
+  <div class="drawer-backdrop" id="backdrop" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>History</h2>
+      <button class="btn ghost sm" id="closeDrawer" type="button">Close</button>
+    </div>
+    <div id="historyList" class="history-list"></div>
+    <button class="btn ghost sm danger" id="clearHistory" type="button">Clear history</button>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="analyzer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
